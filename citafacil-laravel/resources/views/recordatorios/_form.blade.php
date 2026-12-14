@@ -11,7 +11,7 @@
         <option value="">Selecciona una cita</option>
         @foreach ($citas as $cita)
             <option value="{{ $cita->id }}" @selected((string) old('cita_id', $recordatorio->cita_id) === (string) $cita->id)>
-                {{ $cita->paciente->nombre }} · {{ $cita->fecha->format('d/m/Y') }} a las {{ $cita->hora }}
+                {{ $cita->paciente->nombre }} · {{ $cita->fecha->format('d/m/Y') }} a las {{ substr($cita->hora, 0, 5) }}
             </option>
         @endforeach
     </select>

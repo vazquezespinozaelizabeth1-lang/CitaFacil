@@ -2,7 +2,7 @@
 @section('titulo', 'Citas')
 @section('contenido')
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="h3 mb-0">Citas</h1>
+        <h1 class="h3 mb-0">{{ request('fecha') ? 'Agenda del consultorio' : 'Citas' }}</h1>
         <a href="{{ route('citas.create') }}" class="btn btn-primario">
             <i class="bi bi-plus-lg" aria-hidden="true"></i> Nueva cita
         </a>
@@ -27,10 +27,11 @@
             <label for="fecha" class="visually-hidden">Fecha</label>
             <input type="date" id="fecha" name="fecha" class="form-control" value="{{ request('fecha') }}">
         </div>
-        <div class="col-md-2 d-flex gap-2">
-            <button type="submit" class="btn btn-outline-primary">Filtrar</button>
-            <a href="{{ route('citas.index') }}" class="btn btn-outline-secondary">Limpiar</a>
-        </div>
+        <div class="col-md-2 d-flex flex-wrap gap-2">
+    <button type="submit" class="btn btn-outline-primary">Filtrar</button>
+    <a href="{{ route('citas.index', ['fecha' => now()->toDateString()]) }}" class="btn btn-outline-primary">Hoy</a>
+    <a href="{{ route('citas.index') }}" class="btn btn-outline-secondary">Limpiar</a>
+</div>
     </form>
 
     @if ($citas->isEmpty())
@@ -64,7 +65,7 @@
                             <td>{{ $cita->paciente->nombre }}</td>
                             <td>{{ $cita->servicio->nombre }}</td>
                             <td>{{ $cita->fecha->format('d/m/Y') }}</td>
-                            <td>{{ $cita->hora }}</td>
+                            <td>{{ substr($cita->hora, 0, 5) }}</td>
                             <td>{{ $cita->motivo }}</td>
                             <td><span class="badge text-bg-{{ $color }}">{{ $cita->estado }}</span></td>
                             <td class="text-end">
@@ -82,7 +83,7 @@
                                 <x-modal-eliminar :idModal="'modal-cita-'.$cita->id"
                                                   :rutaAccion="route('citas.destroy', $cita)">
                                     ¿Eliminar la cita de <strong>{{ $cita->paciente->nombre }}</strong>
-                                    del {{ $cita->fecha->format('d/m/Y') }} a las {{ $cita->hora }}?
+                                    del {{ $cita->fecha->format('d/m/Y') }} a las {{ substr($cita->hora, 0, 5) }}?
                                     También se eliminarán sus recordatorios. Esta acción no se puede deshacer.
                                 </x-modal-eliminar>
                             </td>

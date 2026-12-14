@@ -24,7 +24,7 @@
                 <dd class="col-sm-9">{{ $cita->fecha->format('d/m/Y') }}</dd>
 
                 <dt class="col-sm-3">Hora</dt>
-                <dd class="col-sm-9">{{ $cita->hora }}</dd>
+                <dd class="col-sm-9">{{ substr($cita->hora, 0, 5) }}</dd>
 
                 <dt class="col-sm-3">Motivo</dt>
                 <dd class="col-sm-9">{{ $cita->motivo }}</dd>
@@ -35,10 +35,12 @@
         </div>
     </div>
 
-    <a href="{{ route('citas.index') }}" class="btn btn-outline-secondary">
-        <i class="bi bi-arrow-left" aria-hidden="true"></i> Volver
-    </a>
+        <div class="d-flex flex-wrap gap-2">
+        <a href="{{ route('citas.index') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i> Volver
+        </a>
         <a href="{{ route('citas.edit', $cita) }}" class="btn btn-primario">
-        <i class="bi bi-pencil" aria-hidden="true"></i> Editar
-    </a>
+            <i class="bi bi-pencil" aria-hidden="true"></i> Editar
+        </a>
+    </div>
 @endsection

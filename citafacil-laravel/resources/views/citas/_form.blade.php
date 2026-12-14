@@ -42,7 +42,7 @@
     <div class="col-md-6 mb-3">
         <label for="hora" class="form-label">Hora <span class="text-danger" aria-hidden="true">*</span></label>
         <input type="time" id="hora" name="hora" required
-               value="{{ old('hora', $cita->hora ?? '') }}"
+               value="{{ old('hora', isset($cita) ? substr($cita->hora, 0, 5) : '') }}"
                class="form-control @error('hora') is-invalid @enderror">
         @error('hora')
             <div class="invalid-feedback">{{ $message }}</div>

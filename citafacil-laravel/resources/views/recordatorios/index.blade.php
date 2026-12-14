@@ -42,7 +42,7 @@
                 <div class="row g-2 align-items-start">
                     <div class="col-12 col-lg-3 text-break">
                         <h2 class="h6 mb-1">{{ $recordatorio->cita->paciente->nombre }}</h2>
-                        <div class="small">Cita · {{ $recordatorio->cita->fecha->format('d/m/Y') }} a las {{ $recordatorio->cita->hora }}</div>
+                        <div class="small">Cita · {{ $recordatorio->cita->fecha->format('d/m/Y') }} a las {{ substr($recordatorio->cita->hora, 0, 5) }}</div></div>
                     </div>
                     <div class="col-12 col-lg-4 text-break">{{ $recordatorio->mensaje }}</div>
                     <div class="col-8 col-lg-3">
