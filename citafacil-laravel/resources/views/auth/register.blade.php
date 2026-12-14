@@ -61,9 +61,9 @@
                             data-target="password_confirmation" aria-label="Mostrar contraseña" aria-controls="password_confirmation">
                         <i class="bi bi-eye" aria-hidden="true"></i>
                     </button>
-                    @error('password_confirmation')
-                        <div id="password_confirmation-error" class="invalid-feedback">{{ $message }}</div>
-                    @enderror
+                    <div id="password_confirmation-error" class="invalid-feedback" role="alert">
+                        @error('password_confirmation') {{ $message }} @enderror
+                    </div>
                 </div>
             </div>
 
@@ -77,4 +77,30 @@
 
 @push('scripts')
 <script src="{{ asset('js/password.js') }}"></script>
+<script>
+    const password = document.getElementById('password');
+    const confirmation = document.getElementById('password_confirmation');
+    const feedback = document.getElementById('password_confirmation-error');
+
+    function checkConfirmation() {
+        const mismatch = password.value !== confirmation.value;
+        confirmation.classList.toggle('is-invalid', mismatch);
+        confirmation.setAttribute('aria-invalid', String(mismatch));
+        feedback.textContent = mismatch ? 'Las contraseñas no coinciden.' : '';
+        return !mismatch;
+    }
+
+    confirmation.form.addEventListener('submit', (event) => {
+        if (!checkConfirmation()) {
+            event.preventDefault();
+            confirmation.focus();
+        }
+    });
+
+    for (const input of [password, confirmation]) {
+        input.addEventListener('input', () => {
+            if (confirmation.classList.contains('is-invalid')) checkConfirmation();
+        });
+    }
+</script>
 @endpush
