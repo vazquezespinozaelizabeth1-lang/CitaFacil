@@ -24,7 +24,7 @@
                 <dd class="col-sm-9">{{ $cita->fecha->format('d/m/Y') }}</dd>
 
                 <dt class="col-sm-3">Hora</dt>
-                <dd class="col-sm-9">{{ $cita->hora }}</dd>
+                <dd class="col-sm-9">{{ substr($cita->hora, 0, 5) }}</dd>
 
                 <dt class="col-sm-3">Motivo</dt>
                 <dd class="col-sm-9">{{ $cita->motivo }}</dd>
