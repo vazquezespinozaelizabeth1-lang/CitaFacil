@@ -16,8 +16,10 @@
                     @method('PUT')
                     @include('citas._form')
 
-                    <a href="{{ route('citas.index') }}" class="btn btn-outline-secondary">Cancelar</a>
-                    <button type="submit" class="btn btn-primario">Actualizar cita</button>
+                    <div class="d-flex flex-wrap gap-2">
+    <a href="{{ route('citas.index') }}" class="btn btn-outline-secondary">Cancelar</a>
+    <button type="submit" class="btn btn-primario">Guardar cita</button>
+</div>
                 </form>
             </div>
         </div>
