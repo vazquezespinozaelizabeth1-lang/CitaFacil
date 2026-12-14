@@ -2,7 +2,7 @@
 @section('titulo', 'Citas')
 @section('contenido')
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="h3 mb-0">Citas</h1>
+        <h1 class="h3 mb-0">{{ request('fecha') ? 'Agenda del consultorio' : 'Citas' }}</h1>
         <a href="{{ route('citas.create') }}" class="btn btn-primario">
             <i class="bi bi-plus-lg" aria-hidden="true"></i> Nueva cita
         </a>
@@ -27,10 +27,11 @@
             <label for="fecha" class="visually-hidden">Fecha</label>
             <input type="date" id="fecha" name="fecha" class="form-control" value="{{ request('fecha') }}">
         </div>
-        <div class="col-md-2 d-flex gap-2">
-            <button type="submit" class="btn btn-outline-primary">Filtrar</button>
-            <a href="{{ route('citas.index') }}" class="btn btn-outline-secondary">Limpiar</a>
-        </div>
+        <div class="col-md-2 d-flex flex-wrap gap-2">
+    <button type="submit" class="btn btn-outline-primary">Filtrar</button>
+    <a href="{{ route('citas.index', ['fecha' => now()->toDateString()]) }}" class="btn btn-outline-primary">Hoy</a>
+    <a href="{{ route('citas.index') }}" class="btn btn-outline-secondary">Limpiar</a>
+</div>
     </form>
 
     @if ($citas->isEmpty())
