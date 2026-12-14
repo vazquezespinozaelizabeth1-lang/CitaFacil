@@ -1,0 +1,149 @@
+/* ============================================================
+   CitaFácil · Estilos "wow" con los colores de la guía
+   ============================================================ */
+:root {
+    --cf-primario: #2F7F7A;
+    --cf-primario-med: #256560;
+    --cf-primario-osc: #1D514D;
+    --cf-primario-claro: #4FA39D;
+    --cf-secundario: #F4C98B;
+    --cf-secundario-osc: #E3AA5E;
+    --cf-texto: #2E3E3E;
+    --cf-superficie: #EEF5F3;
+
+    --cf-radio: 1rem;
+    --cf-sombra: 0 6px 20px rgba(47, 127, 122, .18);
+    --cf-sombra-fuerte: 0 14px 34px rgba(29, 81, 77, .28);
+    --cf-degradado: linear-gradient(120deg, var(--cf-primario-osc), var(--cf-primario) 55%, var(--cf-primario-claro));
+
+    /* Estados: se quedan estándar para que se entiendan */
+    --cf-verde: #2EB67D;
+    --cf-amarillo: #FFC857;
+    --cf-rojo: #D9434A;
+}
+
+/* ---------- Base ---------- */
+body {
+    font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
+    font-size: 1.1rem;
+    color: var(--cf-texto);
+    background:
+        radial-gradient(circle at 0% 0%, rgba(47,127,122,.16), transparent 42%),
+        radial-gradient(circle at 100% 100%, rgba(244,201,139,.35), transparent 42%),
+        var(--cf-superficie);
+    background-attachment: fixed;
+}
+h1, h2, h3, .h1, .h2, .h3 { font-weight: 700; color: var(--cf-primario-osc); }
+a { color: var(--cf-primario); font-weight: 700; }
+a:hover { color: var(--cf-primario-osc); }
+
+/* ---------- Navbar y footer ---------- */
+.bg-primario {
+    background: var(--cf-degradado) !important;
+    border-bottom: 4px solid var(--cf-secundario);
+    box-shadow: 0 4px 16px rgba(0,0,0,.18);
+}
+.navbar .nav-link { font-weight: 700; border-radius: .6rem; padding: .5rem .9rem; transition: background .2s; }
+.navbar .nav-link:hover { background: rgba(255,255,255,.18); }
+.navbar .nav-link.active { background: var(--cf-secundario); color: var(--cf-texto) !important; }
+footer { color: var(--cf-primario-osc); font-weight: 700; }
+
+/* ---------- Botones ---------- */
+.btn {
+    border-radius: 999px; font-weight: 700; padding: .7rem 1.4rem; border: 0;
+    transition: transform .15s, box-shadow .15s, filter .15s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: var(--cf-sombra); filter: brightness(1.06); }
+.btn-sm { padding: .4rem .9rem; }
+.btn-primary { background: linear-gradient(120deg, var(--cf-primario), var(--cf-primario-med)); color: #fff; }
+.btn-secondary, .btn-acento { background: var(--cf-secundario); color: var(--cf-texto); }
+.btn-success { background: var(--cf-verde); color: #fff; }
+.btn-warning { background: var(--cf-amarillo); color: #3a2d00; }
+.btn-danger  { background: var(--cf-rojo); color: #fff; }
+.btn-outline-light { border: 2px solid rgba(255,255,255,.85); }
+
+/* ---------- Tarjetas ---------- */
+.card { border: 0; border-radius: var(--cf-radio); box-shadow: var(--cf-sombra); overflow: hidden; }
+.card-header {
+    background: var(--cf-degradado); color: #fff; font-weight: 700; border: 0;
+    border-bottom: 4px solid var(--cf-secundario); padding: .9rem 1.25rem;
+}
+
+/* ---------- Formularios ---------- */
+.form-label { font-weight: 700; color: var(--cf-primario-osc); }
+.form-control, .form-select {
+    border: 2px solid #CFE3DF; border-radius: .8rem; padding: .75rem 1rem; font-size: 1.1rem;
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--cf-primario);
+    box-shadow: 0 0 0 .25rem rgba(47,127,122,.25);
+}
+
+/* ---------- Tablas ---------- */
+.table { border-collapse: separate; border-spacing: 0; }
+.table thead th { background: var(--cf-primario); color: #fff; border: 0; padding: 1rem; }
+.table tbody tr { background: #fff; transition: background .15s; }
+.table tbody tr:hover { background: #FDF1DE; }
+.table td { padding: .9rem 1rem; vertical-align: middle; }
+.table-wrap { background: #fff; border-radius: var(--cf-radio); box-shadow: var(--cf-sombra); overflow: hidden; }
+
+/* ---------- Badges de estado ---------- */
+.badge { border-radius: 999px; padding: .5em .9em; font-size: .9rem; }
+.badge-confirmada { background: var(--cf-verde); color: #fff; }
+.badge-pendiente  { background: var(--cf-secundario); color: var(--cf-texto); }
+.badge-cancelada  { background: var(--cf-rojo); color: #fff; }
+.badge-info-cf    { background: var(--cf-primario); color: #fff; }
+
+/* ---------- Alertas ---------- */
+.alert { border: 0; border-radius: var(--cf-radio); border-left: 8px solid; font-weight: 700; }
+.alert-success { background: #E3F7EE; border-color: var(--cf-verde); color: #14573C; }
+.alert-danger  { background: #FDEBEC; border-color: var(--cf-rojo); color: #7A1D20; }
+
+/* ---------- Modal ---------- */
+.modal-content { border: 0; border-radius: var(--cf-radio); box-shadow: var(--cf-sombra-fuerte); }
+.modal-header, .modal-footer { border: 0; }
+
+/* ---------- Encabezado de página ---------- */
+.page-header { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+.page-header h1 { margin: 0; font-size: 2rem; }
+
+/* ---------- Dashboard ---------- */
+.hero {
+    background: var(--cf-degradado); color: #fff; border-radius: var(--cf-radio);
+    padding: 2rem; box-shadow: var(--cf-sombra-fuerte); margin-bottom: 2rem;
+    border-bottom: 6px solid var(--cf-secundario);
+}
+.hero h1 { color: #fff; }
+.tile {
+    display: block; text-decoration: none; color: #fff !important;
+    border-radius: var(--cf-radio); padding: 1.5rem; height: 100%;
+    box-shadow: var(--cf-sombra); transition: transform .2s, box-shadow .2s;
+}
+.tile:hover { transform: translateY(-6px) scale(1.02); box-shadow: var(--cf-sombra-fuerte); }
+.tile i { font-size: 2.8rem; display: block; margin-bottom: .5rem; }
+.tile h2 { color: inherit; font-size: 1.4rem; margin: 0; }
+.tile p { margin: .25rem 0 0; opacity: .95; }
+
+.tile-citas         { background: linear-gradient(135deg, var(--cf-primario), var(--cf-primario-claro)); }
+.tile-servicios     { background: linear-gradient(135deg, var(--cf-primario-osc), var(--cf-primario)); }
+.tile-horarios      { background: linear-gradient(135deg, #2E3E3E, #4B6361); }
+.tile-pacientes     { background: linear-gradient(135deg, var(--cf-secundario-osc), var(--cf-secundario)); color: var(--cf-texto) !important; }
+.tile-recordatorios { background: linear-gradient(135deg, var(--cf-secundario), #FBE3BD); color: var(--cf-texto) !important; }
+
+/* ---------- Login y registro ---------- */
+.auth-wrap { min-height: 70vh; display: flex; align-items: center; justify-content: center; }
+.auth-card {
+    width: 100%; max-width: 460px; background: #fff; border-radius: 1.5rem; padding: 2.2rem;
+    box-shadow: var(--cf-sombra-fuerte); border-top: 8px solid var(--cf-secundario);
+}
+.auth-card .logo { display: block; margin: 0 auto 1rem; max-height: 70px; }
+.auth-card h1 { text-align: center; font-size: 1.7rem; }
+.auth-card .btn { width: 100%; }
+
+/* ---------- Estado vacío ---------- */
+.vacio { text-align: center; padding: 3rem 1rem; background: #fff; border-radius: var(--cf-radio); box-shadow: var(--cf-sombra); }
+.vacio i { font-size: 3.5rem; color: var(--cf-primario); }
+
+/* ---------- Accesibilidad ---------- */
+:focus-visible { outline: 4px solid var(--cf-secundario-osc); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

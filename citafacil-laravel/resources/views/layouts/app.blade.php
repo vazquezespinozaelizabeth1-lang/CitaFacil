@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('titulo', 'Citas') | CitaFácil</title>
+    <link rel="stylesheet" href="{{ asset('css/citafacil-wow.css') }}">
     <link rel="icon" type="image/png" href="{{ asset('img/logo-app.png') }}">
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
