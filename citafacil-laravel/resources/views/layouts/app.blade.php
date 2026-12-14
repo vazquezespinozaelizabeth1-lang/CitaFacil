@@ -10,7 +10,8 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="{{ asset('css/citafacil.css') }}">
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
+<a class="visually-hidden-focusable" href="#contenido-principal">Saltar al contenido</a>
 <nav class="navbar navbar-expand-lg bg-primario" data-bs-theme="dark" aria-label="Menú principal">
     <div class="container">
         <a class="navbar-brand d-flex align-items-center" href="{{ Route::has('panel') ? route('panel') : url('/') }}">
@@ -90,13 +91,13 @@
         </div>
     </div>
 </nav>
-<main class="container py-4">
+<main class="container py-4 flex-grow-1" id="contenido-principal">
     @include('partials.alertas')
     @yield('contenido')
 </main>
-<footer class="container border-top py-3 text-center small">CitaFácil · {{ date('Y') }}</footer>
+<footer class="container border-top py-3 mt-auto text-center small">CitaFácil · {{ date('Y') }}</footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+@include('partials.modal-eliminar')
 @stack('scripts')
-{{-- modal-eliminar (T04) --}}
 </body>
 </html>
