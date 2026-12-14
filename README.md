@@ -182,3 +182,11 @@ Lo más difícil fue que un solo modal mostrara información distinta según el 
 
 ### Historial de commits
 <img width="1142" height="697" alt="commits" src="https://github.com/user-attachments/assets/b8b7d16c-9041-4c48-9a7d-03e68c00995a" />
+
+## Inicio de sesión y registro en Laravel
+
+**Luis Ángel Ruiz Bautista · Frontend · [#131](https://github.com/vazquezespinozaelizabeth1-lang/CitaFacil/issues/131)**
+
+En la aplicación Laravel, abre `/register` para crear una cuenta con nombre, correo y una contraseña de al menos ocho caracteres. Si las contraseñas no coinciden, el mensaje aparece bajo la confirmación. En `/login` puedes iniciar sesión y elegir «Recordarme».
+
+Las dos vistas de `citafacil-laravel/resources/views/auth/` comparten `layouts.app`, usan controles grandes de Bootstrap y permiten mostrar u ocultar la contraseña. Para revisar el diseño en móvil y escritorio, envía cada formulario vacío y comprueba que los errores se lean debajo de los campos sin desplazamiento horizontal.
