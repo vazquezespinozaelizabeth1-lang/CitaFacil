@@ -35,10 +35,12 @@
         </div>
     </div>
 
-    <a href="{{ route('citas.index') }}" class="btn btn-outline-secondary">
-        <i class="bi bi-arrow-left" aria-hidden="true"></i> Volver
-    </a>
+        <div class="d-flex flex-wrap gap-2">
+        <a href="{{ route('citas.index') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i> Volver
+        </a>
         <a href="{{ route('citas.edit', $cita) }}" class="btn btn-primario">
-        <i class="bi bi-pencil" aria-hidden="true"></i> Editar
-    </a>
+            <i class="bi bi-pencil" aria-hidden="true"></i> Editar
+        </a>
+    </div>
 @endsection
