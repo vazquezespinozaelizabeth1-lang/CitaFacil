@@ -64,7 +64,7 @@
                             <td>{{ $cita->paciente->nombre }}</td>
                             <td>{{ $cita->servicio->nombre }}</td>
                             <td>{{ $cita->fecha->format('d/m/Y') }}</td>
-                            <td>{{ $cita->hora }}</td>
+                            <td>{{ substr($cita->hora, 0, 5) }}</td>
                             <td>{{ $cita->motivo }}</td>
                             <td><span class="badge text-bg-{{ $color }}">{{ $cita->estado }}</span></td>
                             <td class="text-end">
@@ -82,7 +82,7 @@
                                 <x-modal-eliminar :idModal="'modal-cita-'.$cita->id"
                                                   :rutaAccion="route('citas.destroy', $cita)">
                                     ¿Eliminar la cita de <strong>{{ $cita->paciente->nombre }}</strong>
-                                    del {{ $cita->fecha->format('d/m/Y') }} a las {{ $cita->hora }}?
+                                    del {{ $cita->fecha->format('d/m/Y') }} a las {{ substr($cita->hora, 0, 5) }}?
                                     También se eliminarán sus recordatorios. Esta acción no se puede deshacer.
                                 </x-modal-eliminar>
                             </td>
