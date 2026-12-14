@@ -37,7 +37,7 @@ class AuthController extends Controller
 
     public function register(RegisterRequest $request): RedirectResponse
     {
-        $user = User::create($request->safe()->except('password_confirmation'));
+        $user = User::create($request->validated());
 
         Auth::login($user);
 
