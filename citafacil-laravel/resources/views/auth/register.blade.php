@@ -1,67 +1,80 @@
 @extends('layouts.app')
-@section('titulo', 'Registro')
+@section('titulo', 'Crear cuenta')
 
 @section('contenido')
-<div class="container d-flex justify-content-center align-items-center min-vh-75 py-5">
-    <div class="card shadow-sm w-100" style="max-width: 450px;">
-        <div class="card-body p-4">
-            <h3 class="text-center mb-4 fw-bold">Registro de Usuario</h3>
+<section class="card shadow-sm rounded-4 mx-auto my-sm-4" style="max-width: 30rem;" aria-labelledby="auth-title">
+    <div class="card-body p-3 p-sm-4">
+        <h1 id="auth-title" class="h3 fw-bold mb-2">Crear cuenta</h1>
+        <p class="text-body-secondary mb-4">Completa todos los campos para registrarte en CitaFácil.</p>
 
-            <form method="POST" action="{{ route('register') }}" novalidate>
-                @csrf
+        <form method="POST" action="{{ route('register') }}" novalidate>
+            @csrf
 
-                <div class="mb-3">
-                    <label for="name" class="form-label">Nombre completo <span class="text-danger">*</span></label>
-                    <input type="text" class="form-control @error('name') is-invalid @enderror" id="name" name="name" value="{{ old('name') }}" required autofocus>
-                    @error('name')
-                        <div class="invalid-feedback">{{ $message }}</div>
+            <div class="mb-3">
+                <label for="name" class="form-label fw-bold">Nombre completo</label>
+                <input type="text" id="name" name="name"
+                       class="form-control form-control-lg @error('name') is-invalid @enderror"
+                       autocomplete="name" value="{{ old('name') }}" required
+                       aria-describedby="name-error" @error('name') aria-invalid="true" @enderror>
+                @error('name')
+                    <div id="name-error" class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div class="mb-3">
+                <label for="email" class="form-label fw-bold">Correo electrónico</label>
+                <input type="email" id="email" name="email"
+                       class="form-control form-control-lg @error('email') is-invalid @enderror"
+                       autocomplete="email" value="{{ old('email') }}" required
+                       aria-describedby="email-error" @error('email') aria-invalid="true" @enderror>
+                @error('email')
+                    <div id="email-error" class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label fw-bold">Contraseña</label>
+                <div class="small text-body-secondary mb-1" id="password-help">Usa al menos 8 caracteres.</div>
+                <div class="input-group has-validation">
+                    <input type="password" id="password" name="password"
+                           class="form-control form-control-lg @error('password') is-invalid @enderror"
+                           autocomplete="new-password" required
+                           aria-describedby="password-help password-error" @error('password') aria-invalid="true" @enderror>
+                    <button class="btn btn-outline-secondary toggle-password" type="button"
+                            data-target="password" aria-label="Mostrar contraseña" aria-controls="password">
+                        <i class="bi bi-eye" aria-hidden="true"></i>
+                    </button>
+                    @error('password')
+                        <div id="password-error" class="invalid-feedback">{{ $message }}</div>
                     @enderror
                 </div>
+            </div>
 
-                <div class="mb-3">
-                    <label for="email" class="form-label">Correo electrónico <span class="text-danger">*</span></label>
-                    <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" name="email" value="{{ old('email') }}" required>
-                    @error('email')
-                        <div class="invalid-feedback">{{ $message }}</div>
+            <div class="mb-3">
+                <label for="password_confirmation" class="form-label fw-bold">Confirmar contraseña</label>
+                <div class="input-group has-validation">
+                    <input type="password" id="password_confirmation" name="password_confirmation"
+                           class="form-control form-control-lg @error('password_confirmation') is-invalid @enderror"
+                           autocomplete="new-password" required
+                           aria-describedby="password_confirmation-error" @error('password_confirmation') aria-invalid="true" @enderror>
+                    <button class="btn btn-outline-secondary toggle-password" type="button"
+                            data-target="password_confirmation" aria-label="Mostrar contraseña" aria-controls="password_confirmation">
+                        <i class="bi bi-eye" aria-hidden="true"></i>
+                    </button>
+                    @error('password_confirmation')
+                        <div id="password_confirmation-error" class="invalid-feedback">{{ $message }}</div>
                     @enderror
                 </div>
+            </div>
 
-                <div class="mb-3">
-                    <label for="password" class="form-label">Contraseña <span class="text-danger">*</span></label>
-                    <div class="input-group has-validation">
-                        <input type="password" class="form-control @error('password') is-invalid @enderror" id="password" name="password" required>
-                        <button class="btn btn-outline-secondary toggle-password" type="button" data-target="password" aria-label="Mostrar contraseña">
-                            <i class="bi bi-eye" aria-hidden="true"></i>
-                        </button>
-                        @error('password')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
-                </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-primario w-100">Registrarse</button>
+        </form>
 
-                <div class="mb-3">
-                    <label for="password_confirmation" class="form-label">Confirmar contraseña <span class="text-danger">*</span></label>
-                    <div class="input-group">
-                        <input type="password" class="form-control" id="password_confirmation" name="password_confirmation" required>
-                        <button class="btn btn-outline-secondary toggle-password" type="button" data-target="password_confirmation" aria-label="Mostrar contraseña">
-                            <i class="bi bi-eye" aria-hidden="true"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="d-grid gap-2">
-                    <button type="submit" class="btn btn-primario">Registrarse</button>
-                </div>
-
-                <div class="text-center mt-3">
-                    <p class="mb-0">¿Ya tienes cuenta? <a href="{{ route('login') }}">Inicia sesión aquí</a></p>
-                </div>
-            </form>
-        </div>
+        <p class="text-center mt-4 mb-0">¿Ya tienes cuenta? <a href="{{ route('login') }}">Inicia sesión</a></p>
     </div>
-</div>
+</section>
+@endsection
 
 @push('scripts')
 <script src="{{ asset('js/password.js') }}"></script>
 @endpush
-@endsection
